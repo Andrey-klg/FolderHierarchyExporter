@@ -1,0 +1,8 @@
+<RCC>
+    <qresource prefix="/">
+        <file>icons/export.png</file>
+        <file>icons/folder.png</file>
+        <file>icons/logo.ico</file>
+        <file>icons/search.png</file>
+    </qresource>
+</RCC>
