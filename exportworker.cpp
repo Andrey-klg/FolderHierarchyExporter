@@ -28,7 +28,8 @@ QString ExportWorker::makeTreePrefix(int depth, bool isLast, const QVector<bool>
     return prefix;
 }
 
-void ExportWorker::exportToFile(const QString &rootPath, const QString &outputFilePath, const QVector<DirEntry> &entries) {
+void ExportWorker::exportToFile(const QString &rootPath, const QString &outputFilePath, const QVector<DirEntry> &entries,
+                                const ExportOptions options) {
     if (entries.isEmpty()) {
         emit finished(false, tr("Нет данных для экспорта. Сначала выполните сканирование."), outputFilePath);
         return;
@@ -67,13 +68,18 @@ void ExportWorker::exportToFile(const QString &rootPath, const QString &outputFi
         }
 
         const QString prefix = makeTreePrefix(entry.depth, isLast, lastFlags);
-        const QString typeLabel = entry.isDirectory ? tr("[Папка]") : tr("[Файл]");
+
+        QString typeLabel = entry.isDirectory ? tr("[Папка]") : tr("[Файл]");
+        if (!options.showType_) {
+            typeLabel = "";
+        }
+
         QString line = prefix + entry.name + QLatin1String("  ") + typeLabel;
 
-        if (!entry.isDirectory) {
+        if (!entry.isDirectory && options.showSize_) {
             line += QLatin1String("  (") + formatBytes(entry.size) + QLatin1Char(')');
         }
-        if (!entry.relativePath.isEmpty()) {
+        if (!entry.relativePath.isEmpty() && options.showFullPath_) {
             line += QLatin1String("  [") + entry.relativePath + QLatin1Char(']');
         }
 

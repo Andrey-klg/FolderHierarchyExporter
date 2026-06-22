@@ -11,4 +11,14 @@ struct DirEntry {
     qint64 size = 0;
 };
 
+struct ExportOptions {
+    ExportOptions(bool showType, bool showSize, bool showFullPath)
+        : showType_(showType), showSize_(showSize), showFullPath_(showFullPath) {}
+    ExportOptions() : ExportOptions(true, true, true) {}
+
+    bool showType_;
+    bool showSize_;
+    bool showFullPath_;
+};
+
 #endif // DIRENTRY_H

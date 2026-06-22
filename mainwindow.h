@@ -1,6 +1,7 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
+#include <QCheckBox>
 #include <QMainWindow>
 #include <QThread>
 #include <QVector>
@@ -53,6 +54,10 @@ private:
     QTreeWidget *m_treeWidget = nullptr;
     QProgressBar *m_progressBar = nullptr;
     QLabel *m_statusLabel = nullptr;
+
+    QCheckBox *nodeType_ = nullptr;
+    QCheckBox *nodeSize_ = nullptr;
+    QCheckBox *fullPath_ = nullptr;
 
     QVector<DirEntry> m_entries;
 

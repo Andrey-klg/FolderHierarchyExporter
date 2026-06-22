@@ -7,6 +7,7 @@
 int main(int argc, char *argv[]) {
     qRegisterMetaType<DirEntry>("DirEntry");
     qRegisterMetaType<QVector<DirEntry>>("QVector<DirEntry>");
+    qRegisterMetaType<ExportOptions>("ExportOptions");
 
     QApplication app(argc, argv);
     QApplication::setApplicationName(QStringLiteral("DirectoryExporter"));

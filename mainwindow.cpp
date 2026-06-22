@@ -15,6 +15,7 @@
 
 #include "mainwindow.h"
 #include "directoryscanner.h"
+#include "direntry.h"
 #include "exportworker.h"
 #include "converter.h"
 
@@ -57,6 +58,22 @@ MainWindow::MainWindow(QWidget *parent)
     outputLayout->addWidget(m_outputFileEdit);
     outputLayout->addWidget(m_browseOutputButton);
     formLayout->addRow(tr("Имя файла экспорта:"), outputRow);
+
+    // Параметры экспорта
+    QGroupBox *exportParams = new QGroupBox(QString("Параметры экспорта"), inputGroup);
+    QHBoxLayout *groupBoxExportLayout = new QHBoxLayout(exportParams);
+    nodeType_ = new QCheckBox(QString("Отображать тип (папка/файл)"));
+    nodeType_->setChecked(true);
+    nodeSize_ = new QCheckBox(QString("Вывод размера файла"));
+    nodeSize_->setChecked(true);
+    fullPath_ = new QCheckBox(QString("Показывать относительный путь"));
+    fullPath_->setChecked(true);
+
+    groupBoxExportLayout->addWidget(nodeType_);
+    groupBoxExportLayout->addWidget(nodeSize_);
+    groupBoxExportLayout->addWidget(fullPath_);
+
+    formLayout->addRow(exportParams);
 
     mainLayout->addWidget(inputGroup);
 
@@ -215,10 +232,13 @@ void MainWindow::startExport() {
     m_progressBar->setValue(0);
     m_statusLabel->setText(tr("Экспорт в файл..."));
 
+    ExportOptions options(nodeType_->isChecked(), nodeSize_->isChecked(), fullPath_->isChecked());
+
     QMetaObject::invokeMethod(m_exporter, "exportToFile", Qt::QueuedConnection,
                               Q_ARG(QString, rootPath),
                               Q_ARG(QString, outputPath),
-                              Q_ARG(QVector<DirEntry>, m_entries));
+                              Q_ARG(QVector<DirEntry>, m_entries),
+                              Q_ARG(ExportOptions, options));
 }
 
 void MainWindow::onScanProgress(int current, int total, const QString &currentItem) {

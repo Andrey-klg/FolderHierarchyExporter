@@ -3,6 +3,7 @@
 
 #include <QObject>
 #include <QVector>
+
 #include "direntry.h"
 
 /*
@@ -18,7 +19,8 @@ public:
 public slots:
     void exportToFile(const QString &rootPath,
                       const QString &outputFilePath,
-                      const QVector<DirEntry> &entries);
+                      const QVector<DirEntry> &entries,
+                      const ExportOptions options);
 
 signals:
     void progress(int current, int total);
